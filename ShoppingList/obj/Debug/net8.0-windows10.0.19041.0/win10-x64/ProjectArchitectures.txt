@@ -1,0 +1,1 @@
+C:\Users\kulcz\Desktop\Lista_Zakupow\ShoppingList\ShoppingList\ShoppingList.csproj;x64

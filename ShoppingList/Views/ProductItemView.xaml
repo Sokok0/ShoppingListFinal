@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentView
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    x:Class="ShoppingList.Views.ProductItemView">
+
+    <Frame Padding="10" Margin="0,5" BackgroundColor="White" CornerRadius="8">
+        <HorizontalStackLayout>
+
+            <!-- Checkbox oznaczający, że produkt został kupiony -->
+            <CheckBox x:Name="PurchasedCheck"
+                  VerticalOptions="Center"
+                  CheckedChanged="PurchasedChanged" />
+
+            <Label x:Name="ProductLabel"
+               VerticalOptions="Center"
+               FontSize="16"
+               Margin="10,0" />
+
+            <Button Text="Usuń"
+                BackgroundColor="#e66"
+                TextColor="White"
+                Clicked="RemoveClicked" />
+        </HorizontalStackLayout>
+    </Frame>
+</ContentView>

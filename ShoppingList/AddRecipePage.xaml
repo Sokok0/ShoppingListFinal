@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="ShoppingList.AddRecipePage"
+             Title="AddRecipePage">
+    <VerticalStackLayout Padding="20" Spacing="15">
+
+        <Entry x:Name="NameEntry" Placeholder="Nazwa przepisu"/>
+
+        <Button Text="Dodaj składnik"
+                Clicked="AddIngredientClicked" />
+
+        <VerticalStackLayout x:Name="IngredientsStack" />
+
+        <Button Text="Zapisz przepis"
+                BackgroundColor="#66bb6a"
+                TextColor="White"
+                Clicked="SaveRecipeClicked" />
+
+    </VerticalStackLayout>
+</ContentPage>

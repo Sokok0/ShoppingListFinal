@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<Shell
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:local="clr-namespace:ShoppingList"
+    xmlns:views="clr-namespace:ShoppingList.Views"
+    x:Class="ShoppingList.AppShell">
+
+    <TabBar>
+        <Tab Title="Dodaj produkt">
+            <ShellContent ContentTemplate="{DataTemplate local:MainPage}" />
+        </Tab>
+
+        <Tab Title="Lista zakupów">
+            <ShellContent ContentTemplate="{DataTemplate local:ShoppingListPage}" />
+        </Tab>
+
+        <Tab Title="Kategorie">
+            <ShellContent ContentTemplate="{DataTemplate local:CategoriesPage}" />
+        </Tab>
+
+        <Tab Title="Przepisy">
+            <ShellContent ContentTemplate="{DataTemplate local:RecipesPage}"/>
+        </Tab>
+
+        <Tab Title="Sklepy">
+            <ShellContent ContentTemplate="{DataTemplate views:ShoppingListStoreView}" />
+        </Tab>
+
+        <Tab Title="Eksport / Import">
+            <ShellContent ContentTemplate="{DataTemplate views:ExportImportPage}" />
+        </Tab>
+
+    </TabBar>
+
+</Shell>

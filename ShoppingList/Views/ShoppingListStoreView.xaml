@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="ShoppingList.Views.ShoppingListStoreView"
+             Title="Lista do sklepu">
+
+  <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="15">
+
+      <!-- SORTOWANIE -->
+            <Picker x:Name="SortPicker"
+              SelectedIndexChanged="OnSortChanged"
+              Title="Sortowanie">
+                <Picker.Items>
+                    <x:String>Kategoria</x:String>
+                    <x:String>Nazwa</x:String>
+                    <x:String>Ilość</x:String>
+                </Picker.Items>
+            </Picker>
+            <VerticalStackLayout x:Name="ProductsList" Spacing="10" >
+                <BindableLayout.ItemTemplate>
+          <DataTemplate >
+            <Frame
+                   Padding="10"
+                   CornerRadius="8"
+                   BorderColor="#cccccc"
+                BackgroundColor="#397396">
+
+            <HorizontalStackLayout BackgroundColor="#397396">
+
+                <CheckBox IsChecked="{Binding IsPurchased}"
+                          CheckedChanged="PurchasedChanged"/>
+
+                <VerticalStackLayout>
+
+                  <Label Text="{Binding Name}"
+                         FontAttributes="Bold"
+                         FontSize="18"/>
+
+                  <Label Text="{Binding Quantity, StringFormat='Ilość: {0}'}"
+                         FontSize="14"/>
+
+                  <Label Text="{Binding Unit}"
+                         FontSize="14"/>
+
+                  <Label Text="{Binding Category, StringFormat='Kategoria: {0}'}"
+                         FontSize="12"/>
+
+                </VerticalStackLayout>
+
+              </HorizontalStackLayout>
+
+            </Frame>
+          </DataTemplate>
+        </BindableLayout.ItemTemplate>
+      </VerticalStackLayout>
+
+    </VerticalStackLayout>
+  </ScrollView>
+
+</ContentPage>

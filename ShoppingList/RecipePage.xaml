@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="ShoppingList.RecipesPage"
+             Title="RecipePage">
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="15">
+            <Button Text="Dodaj nowy przepis"
+                    Clicked="AddRecipeClicked"/>
+
+            <StackLayout x:Name="RecipesStack">
+                <BindableLayout.ItemTemplate>
+                    <DataTemplate>
+                        <Frame Margin="0,10" Padding="10" BackgroundColor="#345b73">
+                            <VerticalStackLayout>
+                                <Label Text="{Binding Name}"
+                                       FontAttributes="Bold"
+                                       FontSize="18"/>
+                                <Button Text="Pokaż składniki"
+                                        Clicked="ShowIngredients" />
+                                <Button Text="Dodaj składniki do listy zakupów"
+                                        BackgroundColor="#66bb6a"
+                                        TextColor="White"
+                                        Clicked="ImportIngredients" />
+                            </VerticalStackLayout>
+                        </Frame>
+                    </DataTemplate>
+                </BindableLayout.ItemTemplate>
+            </StackLayout>
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

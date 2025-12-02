@@ -1,0 +1,32 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="ShoppingList.MainPage">
+
+    <VerticalStackLayout Padding="20" Spacing="15">
+
+        <Entry x:Name="NameEntry" Placeholder="Nazwa produktu"/>
+        <HorizontalStackLayout Spacing="10" VerticalOptions="Center">
+            <Label Text="Ilość:" VerticalOptions="Center" />
+            <Button Text="-" WidthRequest="40" Clicked="DecreaseQuantityClicked"/>
+            <Entry x:Name="QuantityEntry" Placeholder="1" WidthRequest="80" Keyboard="Numeric" HorizontalOptions="Start"/>
+            <Button Text="+" WidthRequest="40" Clicked="IncreaseQuantityClicked"/>
+            <Picker x:Name="UnitPicker"
+                    Title="Wybierz jednostkę">
+                <Picker.Items>
+                    <x:String>kg</x:String>
+                    <x:String>l</x:String>
+                    <x:String>szt</x:String>
+                </Picker.Items>
+            </Picker>
+            <CheckBox x:Name="OptionalCheckBox" />
+            <Label Text="Opcjonalny" VerticalOptions="Center" x:Name="NameLabel" />
+        </HorizontalStackLayout>
+
+        <Picker x:Name="CategoryPicker" Title="Kategoria"/>
+
+        <Button Text="Dodaj produkt"
+                Clicked="AddProductClicked"/>
+
+    </VerticalStackLayout>
+</ContentPage>
