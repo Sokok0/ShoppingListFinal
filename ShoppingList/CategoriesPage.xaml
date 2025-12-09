@@ -1,10 +1,11 @@
 <?xml version="1.0" encoding="utf-8" ?>
-    <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              x:Class="ShoppingList.CategoriesPage"
              Title="Kategorie">
+    <ScrollView>
 
-    <VerticalStackLayout Padding="20" Spacing="10">
+        <VerticalStackLayout Padding="20" Spacing="10">
 
         <Entry x:Name="CategoryEntry" Placeholder="Nowa kategoria" />
 
@@ -13,10 +14,18 @@
         <CollectionView x:Name="CategoriesList">
             <CollectionView.ItemTemplate>
                 <DataTemplate>
-                    <Label Text="{Binding Name}" FontSize="20" />
+                    <HorizontalStackLayout Padding="6" Spacing="12" VerticalOptions="Center">
+                        <Label Text="{Binding Name}" FontSize="20" VerticalOptions="Center" />
+                        <Button Text="Usuń"
+                                Clicked="RemoveCategoryClicked"
+                                BackgroundColor="Transparent"
+                                TextColor="Red"
+                                HorizontalOptions="End" />
+                    </HorizontalStackLayout>
                 </DataTemplate>
             </CollectionView.ItemTemplate>
         </CollectionView>
 
-    </VerticalStackLayout>
+        </VerticalStackLayout>
+    </ScrollView>
 </ContentPage>

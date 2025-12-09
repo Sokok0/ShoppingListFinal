@@ -1,33 +1,47 @@
 using ShoppingList.Models;
 using ShoppingList.Storage;
-using System.Collections.ObjectModel; // Dodaj ten using
+using System.Collections.ObjectModel;
 using System.Linq;
+using Microsoft.Maui.ApplicationModel;
+using Microsoft.Maui.Storage;
+using System.IO; // StreamReader
 
 namespace ShoppingList.Views;
 
 public partial class ExportImportPage : ContentPage
 {
-    private ObservableCollection<CategoryModel> _categories; // Zmieñ typ na ObservableCollection
+    private ObservableCollection<CategoryModel> _categories;
 
     public ExportImportPage()
     {
         InitializeComponent();
-        _categories = ShoppingListStorage.Load();
+        // korzystaj z centralnej kolekcji jako Ÿród³a prawdy
+        _categories = App.CurrentCategories ?? ShoppingListStorage.Load();
 
         StatusLabel = this.FindByName<Label>("StatusLabel");
     }
 
+    /// <summary>
+    /// Eksportuje listê do pliku w katalogu Dokumenty i daje mo¿liwoœæ jego otwarcia.
+    /// </summary>
     private async void ExportClicked(object sender, EventArgs e)
     {
         try
         {
-            string file = ShoppingListExport.Export(_categories.ToList()); // Zamieñ na ToList() je¿eli Export wymaga List
+            string path = ShoppingListExport.Export(_categories.ToList());
 
-            await Share.RequestAsync(new ShareFileRequest
+            bool open = await DisplayAlert("Eksport zakoñczony",
+                $"Plik zapisano: {path}",
+                "Otwórz",
+                "OK");
+
+            if (open)
             {
-                Title = "Udostêpnij listê zakupów",
-                File = new ShareFile(file)
-            });
+                await Launcher.OpenAsync(new OpenFileRequest
+                {
+                    File = new ReadOnlyFile(path)
+                });
+            }
 
             StatusLabel.Text = "Eksport zakoñczony.";
         }
@@ -37,6 +51,10 @@ public partial class ExportImportPage : ContentPage
         }
     }
 
+    /// <summary>
+    /// Importuje produkty z pliku i dopisuje je do istniej¹cych kategorii (lub pyta o przypisanie).
+    /// U¿ywa OpenReadAsync() zamiast polegaæ na FullPath.
+    /// </summary>
     private async void ImportClicked(object sender, EventArgs e)
     {
         try
@@ -49,22 +67,27 @@ public partial class ExportImportPage : ContentPage
                 return;
             }
 
-            List<ProductModel> imported = ShoppingListExport.Import(result.FullPath);
+            // Otwórz strumieñ i wczytaj JSON — FullPath mo¿e byæ niedostêpny na platformach mobilnych
+            string json;
+            using (var stream = await result.OpenReadAsync())
+            using (var reader = new StreamReader(stream))
+            {
+                json = await reader.ReadToEndAsync();
+            }
 
-            // Dopisujemy produkty do kategorii wg nazwy kategorii.
-            // Je¿eli produkt nie ma kategorii lub nie ma dopasowania, pozwalamy wybraæ spoœród dostêpnych kategorii.
-            var categoryNames = _categories.Select(c => c.Name).ToArray();
+            List<ProductModel> imported = ShoppingListExport.ImportFromJson(json);
+
+            var categories = App.CurrentCategories ?? _categories;
+            var categoryNames = categories.Select(c => c.Name).ToArray();
 
             foreach (var product in imported)
             {
-                var cat = _categories.FirstOrDefault(c => c.Name == product.Category);
+                var cat = categories.FirstOrDefault(c => c.Name == product.Category);
 
                 if (cat == null)
                 {
-                    // zapytaj u¿ytkownika, do której kategorii przypisaæ produkt
                     if (categoryNames.Length == 0)
                     {
-                        // brak kategorii w aplikacji — pomijamy
                         continue;
                     }
 
@@ -76,22 +99,22 @@ public partial class ExportImportPage : ContentPage
 
                     if (string.IsNullOrEmpty(choice) || choice == "Pomiñ")
                     {
-                        // u¿ytkownik pomin¹³ przypisanie
                         continue;
                     }
 
-                    cat = _categories.FirstOrDefault(c => c.Name == choice);
+                    cat = categories.FirstOrDefault(c => c.Name == choice);
                     if (cat == null)
                         continue;
 
-                    // ustaw kategoriê w modelu produktu
                     product.Category = cat.Name;
                 }
 
                 cat.Products.Add(product);
             }
 
-            ShoppingListStorage.Save(_categories); // Teraz typ siê zgadza
+            // Zapiszemy wspóln¹ kolekcjê i powiadomimy aplikacjê o zmianie
+            ShoppingListStorage.Save(App.CurrentCategories ?? _categories);
+            App.NotifyCategoriesChanged();
 
             StatusLabel.Text = "Import zakoñczony.";
         }

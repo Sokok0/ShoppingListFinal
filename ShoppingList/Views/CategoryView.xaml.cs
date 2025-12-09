@@ -7,6 +7,10 @@ public partial class CategoryView : ContentView
 {
     public CategoryModel Category { get; set; }
 
+    /// <summary>
+    /// Konstruktor widoku kategorii — ustawia etykietę, stan rozwinięcia i renderuje produkty.
+    /// Subskrybuje zmiany kolekcji produktów i globalny tryb sortowania.
+    /// </summary>
     public CategoryView(CategoryModel category)
     {
         InitializeComponent();
@@ -26,25 +30,32 @@ public partial class CategoryView : ContentView
         App.SortModeChanged += OnGlobalSortModeChanged;
     }
 
+    /// <summary>
+    /// Handler globalnej zmiany trybu sortowania — odświeża render produktów na UI thread.
+    /// </summary>
     private void OnGlobalSortModeChanged(ProductSortMode mode)
     {
-        // odśwież render na UI thread
         Dispatcher.Dispatch(RenderProducts);
     }
 
+    /// <summary>
+    /// Przełącza stan rozwinięcia kategorii i aktualizuje UI (widoczność i symbol).
+    /// </summary>
     private void ToggleExpand(object sender, EventArgs e)
     {
-        // Odwróć stan, od razu ustaw widoczność i znak
         Category.IsExpanded = !Category.IsExpanded;
         ProductsContainer.IsVisible = Category.IsExpanded;
         ExpandButton.Text = Category.IsExpanded ? "▲" : "▼";
     }
 
+    /// <summary>
+    /// Renderuje listę produktów jako kolekcję ProductItemView w kontenerze.
+    /// Dodaje handler usuwania produktu, zapisuje zmiany i odświeża widok.
+    /// </summary>
     private void RenderProducts()
     {
         ProductsContainer.Children.Clear();
 
-        // Dodano wyznaczenie productsToRender
         IEnumerable<ProductModel> productsToRender = Category.Products;
         if (productsToRender == null)
             return;
@@ -63,7 +74,6 @@ public partial class CategoryView : ContentView
             ProductsContainer.Children.Add(view);
         }
 
-        // upewnij się, że widoczność kontenera jest zgodna z flagą (na wypadek dynamicznych zmian)
         ProductsContainer.IsVisible = Category.IsExpanded;
     }
 }

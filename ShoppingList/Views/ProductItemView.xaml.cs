@@ -11,6 +11,9 @@ public partial class ProductItemView : ContentView
 
     public event EventHandler Removed;
 
+    /// <summary>
+    /// Konstruktor elementu produktu w liœcie — ustawia binding i subskrybuje zmiany modelu.
+    /// </summary>
     public ProductItemView(ProductModel product)
     {
         InitializeComponent();
@@ -25,6 +28,9 @@ public partial class ProductItemView : ContentView
         UpdateVisuals();
     }
 
+    /// <summary>
+    /// Aktualizuje tekstowy opis elementu (nazwa, iloœæ, jednostka, opcjonalnoœæ).
+    /// </summary>
     private void UpdateLabel()
     {
         string label = Product.Name;
@@ -35,9 +41,12 @@ public partial class ProductItemView : ContentView
         ProductLabel.Text = $"{label} - {Product.Quantity}{unitPart}";
     }
 
+    /// <summary>
+    /// Reaguje na PropertyChanged z modelu — odœwie¿a UI gdy zmieniaj¹ siê istotne w³aœciwoœci.
+    /// </summary>
     private void Product_PropertyChanged(object sender, PropertyChangedEventArgs e)
     {
-        // tylko odœwie¿amy gdy zmieni siê w³aœciwoœci wp³ywaj¹ce na wyœwietlanie
+        // tylko odœwie¿amy gdy zmieni siê w³aœciwoœæ wp³ywaj¹ca na wyœwietlanie
         if (e.PropertyName == nameof(ProductModel.Quantity)
             || e.PropertyName == nameof(ProductModel.Unit)
             || e.PropertyName == nameof(ProductModel.Name)
@@ -52,9 +61,11 @@ public partial class ProductItemView : ContentView
         }
     }
 
+    /// <summary>
+    /// Aktualizuje wygl¹d elementu (przekreœlenie/przygaszenie) w zale¿noœci od IsPurchased.
+    /// </summary>
     private void UpdateVisuals()
     {
-        // Jeœli produkt jest oznaczony jako kupiony -> przekreœlenie i przygaszenie
         if (Product.IsPurchased)
         {
             ProductLabel.TextColor = Colors.Gray;
@@ -63,21 +74,25 @@ public partial class ProductItemView : ContentView
         }
         else
         {
-            // Nie kupione: normalny wygl¹d. Opcjonalnoœæ wyœwietlamy tylko w etykiecie (z UpdateLabel).
             ProductLabel.TextColor = Colors.Black;
             ProductLabel.Opacity = 1;
             ProductLabel.TextDecorations = TextDecorations.None;
         }
     }
 
+    /// <summary>
+    /// Handler zmiany checkboxa — aktualizuje model, zapisuje i odœwie¿a wygl¹d.
+    /// </summary>
     private void PurchasedChanged(object sender, CheckedChangedEventArgs e)
     {
-        // checkbox teraz ustawia IsPurchased
         Product.IsPurchased = e.Value;
         UpdateVisuals();
         ShoppingListStorage.Save(App.CurrentCategories);
     }
 
+    /// <summary>
+    /// Obs³uga klikniêcia usuniêcia elementu — wyzwala zdarzenie Removed.
+    /// </summary>
     private void RemoveClicked(object sender, EventArgs e)
     {
         Removed?.Invoke(this, EventArgs.Empty);

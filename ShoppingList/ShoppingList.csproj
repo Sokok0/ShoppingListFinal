@@ -66,6 +66,9 @@
 	  <Compile Update="Views\ProductItemView.xaml.cs">
 	    <DependentUpon>ProductItemView.xaml</DependentUpon>
 	  </Compile>
+	  <Compile Update="Views\ShoppingListSort.xaml.cs">
+	    <DependentUpon>ShoppingListSort.xaml</DependentUpon>
+	  </Compile>
 	</ItemGroup>
 
 	<ItemGroup>
@@ -84,7 +87,7 @@
 	  <MauiXaml Update="Views\ExportImportPage.xaml">
 	    <Generator>MSBuild:Compile</Generator>
 	  </MauiXaml>
-	  <MauiXaml Update="Views\ShoppingListStoreView.xaml">
+	  <MauiXaml Update="Views\ShoppingListSort.xaml">
 	    <Generator>MSBuild:Compile</Generator>
 	  </MauiXaml>
 	  <MauiXaml Update="Views\CategoryView.xaml">

@@ -23,8 +23,8 @@
             <ShellContent ContentTemplate="{DataTemplate local:RecipesPage}"/>
         </Tab>
 
-        <Tab Title="Sklepy">
-            <ShellContent ContentTemplate="{DataTemplate views:ShoppingListStoreView}" />
+        <Tab Title="Sortowanie">
+            <ShellContent ContentTemplate="{DataTemplate views:ShoppingListSort}" />
         </Tab>
 
         <Tab Title="Eksport / Import">

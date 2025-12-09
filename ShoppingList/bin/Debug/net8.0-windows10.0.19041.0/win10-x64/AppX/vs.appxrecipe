@@ -30,13 +30,13 @@
     <AppXManifest Include="C:\Users\kulcz\Desktop\Lista_Zakupow\ShoppingList\ShoppingList\bin\Debug\net8.0-windows10.0.19041.0\win10-x64\AppxManifest.xml">
       <PackagePath>AppxManifest.xml</PackagePath>
       <ReRegisterAppIfChanged>true</ReRegisterAppIfChanged>
-      <Modified>2025-12-02T19:34:05.200</Modified>
+      <Modified>2025-12-09T17:36:16.022</Modified>
     </AppXManifest>
   </ItemGroup>
   <ItemGroup>
     <AppxPackagedFile Include="C:\Users\kulcz\Desktop\Lista_Zakupow\ShoppingList\ShoppingList\bin\Debug\net8.0-windows10.0.19041.0\win10-x64\resources.pri">
       <PackagePath>resources.pri</PackagePath>
-      <Modified>2025-12-01T19:37:33.855</Modified>
+      <Modified>2025-12-09T17:26:36.646</Modified>
     </AppxPackagedFile>
     <AppxPackagedFile Include="C:\Users\kulcz\Desktop\Lista_Zakupow\ShoppingList\ShoppingList\bin\Debug\net8.0-windows10.0.19041.0\win10-x64\ShoppingList.runtimeconfig.json">
       <PackagePath>ShoppingList.runtimeconfig.json</PackagePath>
@@ -44,11 +44,11 @@
     </AppxPackagedFile>
     <AppxPackagedFile Include="C:\Users\kulcz\Desktop\Lista_Zakupow\ShoppingList\ShoppingList\bin\Debug\net8.0-windows10.0.19041.0\win10-x64\ShoppingList.dll">
       <PackagePath>ShoppingList.dll</PackagePath>
-      <Modified>2025-12-02T19:34:04.962</Modified>
+      <Modified>2025-12-09T17:36:15.726</Modified>
     </AppxPackagedFile>
     <AppxPackagedFile Include="C:\Users\kulcz\Desktop\Lista_Zakupow\ShoppingList\ShoppingList\obj\Debug\net8.0-windows10.0.19041.0\win10-x64\apphost.exe">
       <PackagePath>ShoppingList.exe</PackagePath>
-      <Modified>2025-12-02T19:34:04.962</Modified>
+      <Modified>2025-12-09T17:36:15.731</Modified>
     </AppxPackagedFile>
     <AppxPackagedFile Include="C:\Users\kulcz\Desktop\Lista_Zakupow\ShoppingList\ShoppingList\Resources\Raw\AboutAssets.txt">
       <PackagePath>AboutAssets.txt</PackagePath>
@@ -288,7 +288,7 @@
     </AppxPackagedFile>
     <AppxPackagedFile Include="C:\Users\kulcz\Desktop\Lista_Zakupow\ShoppingList\ShoppingList\bin\Debug\net8.0-windows10.0.19041.0\win10-x64\ShoppingList.deps.json">
       <PackagePath>ShoppingList.deps.json</PackagePath>
-      <Modified>2025-12-01T19:37:33.790</Modified>
+      <Modified>2025-12-09T17:26:36.407</Modified>
     </AppxPackagedFile>
     <AppxPackagedFile Include="C:\Users\kulcz\.nuget\packages\microsoft.windows.sdk.net.ref\10.0.19041.57\lib\net8.0\Microsoft.Windows.SDK.NET.dll">
       <PackagePath>Microsoft.Windows.SDK.NET.dll</PackagePath>

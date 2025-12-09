@@ -7,6 +7,10 @@
 
         <Entry x:Name="NameEntry" Placeholder="Nazwa przepisu"/>
 
+        <!-- Pole opisu przepisu -->
+        <Label Text="Opis (opcjonalnie)" FontAttributes="Bold" />
+        <Editor x:Name="DescriptionEditor" Placeholder="Wpisz opis przepisu (np. krótki opis lub przygotowanie)" AutoSize="TextChanges" HeightRequest="120"/>
+
         <Button Text="Dodaj składnik"
                 Clicked="AddIngredientClicked" />
 

@@ -10,7 +10,7 @@ namespace ShoppingList.Views;
 
 public partial class ShoppingListStoreView : ContentPage
 {
-    // u¿ytkuj App.CurrentCategories jako Ÿród³o prawdy
+    // u¿ywaj App.CurrentCategories jako Ÿród³a prawdy
     private ObservableCollection<CategoryModel> _categories = new();
     private ObservableCollection<ProductModel> _allProducts = new();
 
@@ -24,13 +24,15 @@ public partial class ShoppingListStoreView : ContentPage
             SortPicker.SelectedIndexChanged += OnSortChanged;
         }
 
+        // subskrybuj powiadomienie o zmianie kategorii (np. po imporcie)
+        App.CategoriesChanged += OnCategoriesChanged;
+
         LoadData();
         RefreshList();
     }
 
     private void LoadData()
     {
-        // korzystaj z centralnej kolekcji trzymanej w App (jedna instancja dla ca³ej aplikacji)
         _categories = App.CurrentCategories ?? new ObservableCollection<CategoryModel>();
         _allProducts = new ObservableCollection<ProductModel>(_categories.SelectMany(c => c.Products));
     }
@@ -56,7 +58,6 @@ public partial class ShoppingListStoreView : ContentPage
             _ => list.OrderBy(p => p.Category),
         };
 
-        // przeka¿ listê produktów (nie tworzymy nowych obiektów produktów)
         BindableLayout.SetItemsSource(ProductsList, list.ToList());
     }
 
@@ -65,18 +66,22 @@ public partial class ShoppingListStoreView : ContentPage
         RefreshList();
     }
 
+    private void OnCategoriesChanged()
+    {
+        // Dispatcher ¿eby wykonaæ aktualizacjê na UI thread
+        Dispatcher.Dispatch(() =>
+        {
+            LoadData();
+            RefreshList();
+        });
+    }
+
     private void PurchasedChanged(object sender, CheckedChangedEventArgs e)
     {
         if (sender is CheckBox cb && cb.BindingContext is ProductModel product)
         {
-            // zmieniamy istniej¹c¹ instancjê produktu (ta sama instancja w App.CurrentCategories)
             product.IsPurchased = e.Value;
-
-            // zapisujemy centraln¹ kolekcjê — dziêki temu inne widoki, które obserwuj¹ App.CurrentCategories
-            // oraz INotifyPropertyChanged na ProductModel dostan¹ powiadomienia
             ShoppingListStorage.Save(App.CurrentCategories);
-
-            // odœwie¿amy listê widoku
             RefreshList();
         }
     }

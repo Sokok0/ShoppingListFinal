@@ -9,18 +9,22 @@ public partial class RecipesPage : ContentPage
 {
     private List<RecipeModel> recipes;
 
+    /// <summary>
+    /// Konstruktor strony przepisów — ³aduje przepisy ze storage i ustawia BindableLayout.
+    /// Jeœli brak przepisów, dodaje predefiniowane przyk³ady.
+    /// </summary>
     public RecipesPage()
     {
         InitializeComponent();
 
         recipes = RecipesStorage.Load();
 
-        // je¿eli pusto – dodaj predefiniowane
         if (recipes.Count == 0)
         {
             recipes.Add(new RecipeModel
             {
                 Name = "Naleœniki",
+                Description = "Lorem ipsum dolor sit amet, consectetur adipiscing elit.",
                 Ingredients = new()
                 {
                     new ProductModel { Name = "M¹ka", Quantity = 1, Unit = "kg" },
@@ -32,6 +36,7 @@ public partial class RecipesPage : ContentPage
             recipes.Add(new RecipeModel
             {
                 Name = "Spaghetti Bolognese",
+                Description = "Lorem ipsum dolor sit amet, consectetur adipiscing elit.",
                 Ingredients = new()
                 {
                     new ProductModel { Name = "Makaron", Quantity = 1, Unit = "kg" },
@@ -43,29 +48,43 @@ public partial class RecipesPage : ContentPage
             RecipesStorage.Save(recipes);
         }
 
-        // U¿ywamy BindableLayout: przypisz kolekcjê do kontenera
+        // przypisz kolekcjê do BindableLayout
         BindableLayout.SetItemsSource(RecipesStack, recipes);
     }
 
+    /// <summary>
+    /// Prze³adowanie listy przepisów po powrocie na stronê (np. po dodaniu).
+    /// </summary>
     protected override void OnAppearing()
     {
         base.OnAppearing();
-        // prze³aduj listê przepisów po powrocie z AddRecipePage tak, aby nowo dodany przepis pojawi³ siê natychmiast
         recipes = RecipesStorage.Load();
         BindableLayout.SetItemsSource(RecipesStack, recipes);
     }
 
+    /// <summary>
+    /// Pokazuje alert z opisem przepisu (jeœli istnieje) i list¹ sk³adników.
+    /// </summary>
     private async void ShowIngredients(object sender, EventArgs e)
     {
         var recipe = (sender as Button).BindingContext as RecipeModel;
 
-        string text = string.Join("\n", recipe.Ingredients.Select(i =>
+        string text = "";
+
+        if (!string.IsNullOrWhiteSpace(recipe.Description))
+        {
+            text += recipe.Description + "\n\n";
+        }
+
+        text += string.Join("\n", recipe.Ingredients.Select(i =>
             $"{i.Name} — {i.Quantity} {i.Unit}"));
 
         await DisplayAlert(recipe.Name, text, "OK");
     }
 
-    // Teraz asynchroniczne — mo¿emy zapytaæ u¿ytkownika o kategoriê dla ka¿dego sk³adnika
+    /// <summary>
+    /// Importuje sk³adniki przepisu do listy zakupów — pyta u¿ytkownika o kategoriê dla ka¿dego sk³adnika.
+    /// </summary>
     private async void ImportIngredients(object sender, EventArgs e)
     {
         var recipe = (sender as Button).BindingContext as RecipeModel;
@@ -77,10 +96,8 @@ public partial class RecipesPage : ContentPage
             return;
         }
 
-        // przygotuj tablicê nazw kategorii do wyboru
         var categoryNames = categories.Select(c => c.Name).ToArray();
 
-        // dla ka¿dego sk³adnika pytamy, do której kategorii przypisaæ
         foreach (var ingredient in recipe.Ingredients)
         {
             var matched = categories.FirstOrDefault(c => c.Name == ingredient.Category);
@@ -88,8 +105,6 @@ public partial class RecipesPage : ContentPage
 
             if (matched == null)
             {
-                // Je¿eli u¿ytkownik ustawi³ kategoriê w przepisie przy dodawaniu sk³adnika, matched nie bêdzie null.
-                // Jeœli nie — zapytaj u¿ytkownika o przypisanie (nawet gdy jest 1 kategoria).
                 var choice = await DisplayActionSheet(
                     $"Wybierz kategoriê dla \"{ingredient.Name}\"",
                     "Pomiñ",
@@ -103,7 +118,6 @@ public partial class RecipesPage : ContentPage
                 if (targetCategory == null)
                     continue;
 
-                // ustaw kategoriê w modelu produktu
                 ingredient.Category = targetCategory.Name;
             }
 
@@ -124,6 +138,9 @@ public partial class RecipesPage : ContentPage
         await DisplayAlert("Sukces", "Sk³adniki dodane do listy zakupów.", "OK");
     }
 
+    /// <summary>
+    /// Nawigacja do strony dodawania przepisu.
+    /// </summary>
     private async void AddRecipeClicked(object sender, EventArgs e)
     {
         await Navigation.PushAsync(new AddRecipePage());

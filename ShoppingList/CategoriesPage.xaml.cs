@@ -26,4 +26,22 @@ public partial class CategoriesPage : ContentPage
 
         CategoryEntry.Text = "";
     }
+
+    private async void RemoveCategoryClicked(object sender, EventArgs e)
+    {
+        if (sender is Button btn && btn.BindingContext is CategoryModel category)
+        {
+            bool confirm = await DisplayAlert("Usuñ kategoriê",
+                $"Czy na pewno chcesz usun¹æ kategoriê „{category.Name}”? (usuwa równie¿ produkty w tej kategorii)",
+                "Usuñ", "Anuluj");
+            if (!confirm)
+                return;
+
+            categories.Remove(category);
+            ShoppingListStorage.Save(App.CurrentCategories);
+
+            // Powiadom inne widoki o zmianie kategorii
+            App.NotifyCategoriesChanged();
+        }
+    }
 }

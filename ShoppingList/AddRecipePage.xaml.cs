@@ -6,13 +6,22 @@ namespace ShoppingList;
 
 public partial class AddRecipePage : ContentPage
 {
+    // Lista sk³adników tymczasowo dodawanych do przepisu
     private List<ProductModel> ing = new();
 
+    /// <summary>
+    /// Konstruktor strony dodawania przepisu — inicjalizuje komponenty XAML.
+    /// </summary>
     public AddRecipePage()
     {
         InitializeComponent();
     }
 
+    /// <summary>
+    /// Obs³uga klikniêcia przycisku "Dodaj sk³adnik".
+    /// Pobiera od u¿ytkownika nazwê, iloœæ i jednostkê, ewentualnie kategoriê,
+    /// tworzy obiekt ProductModel i dodaje go do listy sk³adników oraz UI.
+    /// </summary>
     private async void AddIngredientClicked(object sender, EventArgs e)
     {
         string name = await DisplayPromptAsync("Sk³adnik", "Nazwa:");
@@ -28,12 +37,10 @@ public partial class AddRecipePage : ContentPage
             Unit = unit
         };
 
-        // Zapytaj u¿ytkownika o kategoriê (jeœli s¹ dostêpne)
         var categories = App.CurrentCategories;
         if (categories != null && categories.Count > 0)
         {
             var names = categories.Select(c => c.Name).ToArray();
-            // "Pomiñ" pozwala dodaæ sk³adnik bez przypisanej kategorii do przepisu
             var choice = await DisplayActionSheet($"Wybierz kategoriê dla \"{p.Name}\"", "Pomiñ", null, names);
             if (!string.IsNullOrEmpty(choice) && choice != "Pomiñ")
             {
@@ -41,8 +48,10 @@ public partial class AddRecipePage : ContentPage
             }
         }
 
+        // dodaj sk³adnik do lokalnej listy przepisu
         ing.Add(p);
 
+        // zaktualizuj UI listy sk³adników (prosty Label)
         IngredientsStack.Children.Add(new Label
         {
             Text = string.IsNullOrWhiteSpace(p.Category)
@@ -52,6 +61,10 @@ public partial class AddRecipePage : ContentPage
         });
     }
 
+    /// <summary>
+    /// Obs³uga klikniêcia "Zapisz przepis".
+    /// Tworzy RecipeModel z podanymi danymi, zapisuje do storage i zamyka stronê.
+    /// </summary>
     private void SaveRecipeClicked(object sender, EventArgs e)
     {
         var recipes = RecipesStorage.Load();
@@ -59,12 +72,16 @@ public partial class AddRecipePage : ContentPage
         recipes.Add(new RecipeModel
         {
             Name = NameEntry.Text,
-            Ingredients = new List<ProductModel>(ing) // skopiuj listê, by unikn¹æ póŸnych mutacji
+            Ingredients = new List<ProductModel>(ing), // skopiuj listê, by unikn¹æ póŸnych mutacji
+            // u¿yj wprowadzonego opisu lub domyœlnego lorem ipsum
+            Description = string.IsNullOrWhiteSpace(DescriptionEditor?.Text)
+                ? "Lorem ipsum dolor sit amet, consectetur adipiscing elit."
+                : DescriptionEditor.Text.Trim()
         });
 
         RecipesStorage.Save(recipes);
 
-        // natychmiast powrót do listy przepisów — RecipesPage prze³aduje dane w OnAppearing
+        // powrót do listy przepisów
         Navigation.PopAsync();
     }
 }

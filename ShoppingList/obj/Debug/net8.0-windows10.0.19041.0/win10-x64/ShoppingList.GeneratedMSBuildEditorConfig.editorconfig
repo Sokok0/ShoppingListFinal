@@ -94,8 +94,8 @@ build_metadata.AdditionalFiles.ManifestResourceName = ShoppingList.Views.Product
 build_metadata.AdditionalFiles.TargetPath = Views\ProductItemView.xaml
 build_metadata.AdditionalFiles.RelativePath = Views\ProductItemView.xaml
 
-[C:/Users/kulcz/Desktop/Lista_Zakupow/ShoppingList/ShoppingList/Views/ShoppingListStoreView.xaml]
+[C:/Users/kulcz/Desktop/Lista_Zakupow/ShoppingList/ShoppingList/Views/ShoppingListSort.xaml]
 build_metadata.AdditionalFiles.GenKind = Xaml
-build_metadata.AdditionalFiles.ManifestResourceName = ShoppingList.Views.ShoppingListStoreView.xaml
-build_metadata.AdditionalFiles.TargetPath = Views\ShoppingListStoreView.xaml
-build_metadata.AdditionalFiles.RelativePath = Views\ShoppingListStoreView.xaml
+build_metadata.AdditionalFiles.ManifestResourceName = ShoppingList.Views.ShoppingListSort.xaml
+build_metadata.AdditionalFiles.TargetPath = Views\ShoppingListSort.xaml
+build_metadata.AdditionalFiles.RelativePath = Views\ShoppingListSort.xaml

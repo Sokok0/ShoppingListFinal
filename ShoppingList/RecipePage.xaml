@@ -16,6 +16,13 @@
                                 <Label Text="{Binding Name}"
                                        FontAttributes="Bold"
                                        FontSize="18"/>
+                                <!-- Wyświetl krótki opis (do 2 linii) -->
+                                <Label Text="{Binding Description}"
+                                       LineBreakMode="TailTruncation"
+                                       MaxLines="2"
+                                       FontSize="14"
+                                       TextColor="White"
+                                       Opacity="0.9" />
                                 <Button Text="Pokaż składniki"
                                         Clicked="ShowIngredients" />
                                 <Button Text="Dodaj składniki do listy zakupów"

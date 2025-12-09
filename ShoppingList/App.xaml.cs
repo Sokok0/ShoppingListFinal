@@ -22,6 +22,9 @@ public partial class App : Application
     // event, na który widoki mogą się zapisać, by odświeżyć widok po zmianie sortowania
     public static event Action<ProductSortMode>? SortModeChanged;
 
+    // event wywoływany kiedy zmieni się zawartość kategorii (import/eksport/edytowanie)
+    public static event Action? CategoriesChanged;
+
     public App()
     {
         InitializeComponent();
@@ -38,4 +41,7 @@ public partial class App : Application
         CurrentSortMode = mode;
         SortModeChanged?.Invoke(mode);
     }
+
+    // pomocnicza metoda do powiadamiania innych komponentów, można ją wywołać po zapisie/import
+    public static void NotifyCategoriesChanged() => CategoriesChanged?.Invoke();
 }
