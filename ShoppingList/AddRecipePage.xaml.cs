@@ -19,8 +19,6 @@ public partial class AddRecipePage : ContentPage
 
     /// <summary>
     /// Obs³uga klikniêcia przycisku "Dodaj sk³adnik".
-    /// Pobiera od u¿ytkownika nazwê, iloœæ i jednostkê, ewentualnie kategoriê,
-    /// tworzy obiekt ProductModel i dodaje go do listy sk³adników oraz UI.
     /// </summary>
     private async void AddIngredientClicked(object sender, EventArgs e)
     {
@@ -33,7 +31,8 @@ public partial class AddRecipePage : ContentPage
         var p = new ProductModel
         {
             Name = name,
-            Quantity = int.TryParse(qty, out int q) ? q : 1,
+            // obs³uga wartoœci zmiennoprzecinkowych
+            Quantity = double.TryParse(qty, out double q) ? q : 1.0,
             Unit = unit
         };
 
@@ -52,18 +51,18 @@ public partial class AddRecipePage : ContentPage
         ing.Add(p);
 
         // zaktualizuj UI listy sk³adników (prosty Label)
+        string qtyText = (p.Quantity % 1 == 0) ? ((int)p.Quantity).ToString() : p.Quantity.ToString();
         IngredientsStack.Children.Add(new Label
         {
             Text = string.IsNullOrWhiteSpace(p.Category)
-                ? $"{p.Name} — {p.Quantity} {p.Unit}"
-                : $"{p.Name} — {p.Quantity} {p.Unit} (kategoria: {p.Category})",
+                ? $"{p.Name} — {qtyText} {p.Unit}"
+                : $"{p.Name} — {qtyText} {p.Unit} (kategoria: {p.Category})",
             FontSize = 16
         });
     }
 
     /// <summary>
     /// Obs³uga klikniêcia "Zapisz przepis".
-    /// Tworzy RecipeModel z podanymi danymi, zapisuje do storage i zamyka stronê.
     /// </summary>
     private void SaveRecipeClicked(object sender, EventArgs e)
     {
@@ -72,11 +71,11 @@ public partial class AddRecipePage : ContentPage
         recipes.Add(new RecipeModel
         {
             Name = NameEntry.Text,
-            Ingredients = new List<ProductModel>(ing), // skopiuj listê, by unikn¹æ póŸnych mutacji
-            // u¿yj wprowadzonego opisu lub domyœlnego lorem ipsum
+            Ingredients = new List<ProductModel>(ing), // skopiuj listê
             Description = string.IsNullOrWhiteSpace(DescriptionEditor?.Text)
-                ? "Lorem ipsum dolor sit amet, consectetur adipiscing elit."
-                : DescriptionEditor.Text.Trim()
+                ? (ShortDescriptionEntry?.Text ?? "Lorem ipsum dolor sit amet, consectetur adipiscing elit.")
+                : DescriptionEditor.Text.Trim(),
+            Preparation = string.IsNullOrWhiteSpace(PreparationEditor?.Text) ? "" : PreparationEditor.Text.Trim()
         });
 
         RecipesStorage.Save(recipes);

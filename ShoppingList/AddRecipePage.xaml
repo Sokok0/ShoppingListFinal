@@ -3,13 +3,21 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              x:Class="ShoppingList.AddRecipePage"
              Title="AddRecipePage">
-    <VerticalStackLayout Padding="20" Spacing="15">
+    <VerticalStackLayout Padding="20" Spacing="12">
 
         <Entry x:Name="NameEntry" Placeholder="Nazwa przepisu"/>
 
-        <!-- Pole opisu przepisu -->
-        <Label Text="Opis (opcjonalnie)" FontAttributes="Bold" />
-        <Editor x:Name="DescriptionEditor" Placeholder="Wpisz opis przepisu (np. krótki opis lub przygotowanie)" AutoSize="TextChanges" HeightRequest="120"/>
+        <!-- Krótki opis przepisu -->
+        <Label Text="Krótki opis (opcjonalnie)" FontAttributes="Bold" />
+        <Entry x:Name="ShortDescriptionEntry" Placeholder="Krótki opis np. 'puszyste ciasto z 3 składników'"/>
+
+        <!-- Pole opisu przepisu (dłuższy opis lub uwagi) -->
+        <Label Text="Opis / uwagi" FontAttributes="Bold" />
+        <Editor x:Name="DescriptionEditor" Placeholder="Krótki opis lub cel przepisu" AutoSize="TextChanges" HeightRequest="80"/>
+
+        <!-- Pole przygotowania / instrukcji (kroki) -->
+        <Label Text="Przygotowanie" FontAttributes="Bold" />
+        <Editor x:Name="PreparationEditor" Placeholder="Kroki przygotowania, np. 1) Wymieszaj... 2) Piecz..." AutoSize="TextChanges" HeightRequest="140"/>
 
         <Button Text="Dodaj składnik"
                 Clicked="AddIngredientClicked" />

@@ -38,7 +38,10 @@ public partial class ProductItemView : ContentView
             label += " (opcjonalny)";
 
         var unitPart = string.IsNullOrWhiteSpace(Product.Unit) ? "" : $" {Product.Unit}";
-        ProductLabel.Text = $"{label} - {Product.Quantity}{unitPart}";
+
+        // ³adniejsze formatowanie: jeœli iloœæ jest ca³kowita poka¿ bez czêœci u³amkowej
+        string qtyText = (Product.Quantity % 1 == 0) ? ((int)Product.Quantity).ToString() : Product.Quantity.ToString();
+        ProductLabel.Text = $"{label} - {qtyText}{unitPart}";
     }
 
     /// <summary>
@@ -96,5 +99,48 @@ public partial class ProductItemView : ContentView
     private void RemoveClicked(object sender, EventArgs e)
     {
         Removed?.Invoke(this, EventArgs.Empty);
+    }
+
+    /// <summary>
+    /// Zwiêksza iloœæ produktu o 1 i zapisuje zmiany.
+    /// </summary>
+    private void IncreaseClicked(object sender, EventArgs e)
+    {
+        Product.Quantity += 1.0;
+        ShoppingListStorage.Save(App.CurrentCategories);
+    }
+
+    /// <summary>
+    /// Zmniejsza iloœæ produktu o 1 (min 1) i zapisuje zmiany.
+    /// </summary>
+    private void DecreaseClicked(object sender, EventArgs e)
+    {
+        Product.Quantity = Math.Max(1.0, Product.Quantity - 1.0);
+        ShoppingListStorage.Save(App.CurrentCategories);
+    }
+
+    /// <summary>
+    /// Pozwala edytowaæ nazwê i iloœæ produktu za pomoc¹ promptów, zapisuje zmiany.
+    /// </summary>
+    private async void EditClicked(object sender, EventArgs e)
+    {
+        // edytuj nazwê
+        var newName = await Application.Current?.MainPage?.DisplayPromptAsync(
+            "Edytuj produkt", "Nowa nazwa:", initialValue: Product.Name) ?? null;
+
+        if (!string.IsNullOrWhiteSpace(newName))
+            Product.Name = newName.Trim();
+
+        // edytuj iloœæ (double)
+        var qtyStr = await Application.Current?.MainPage?.DisplayPromptAsync(
+            "Edytuj iloœæ", "Iloœæ:", initialValue: Product.Quantity.ToString(),
+            keyboard: Keyboard.Numeric) ?? null;
+
+        if (!string.IsNullOrWhiteSpace(qtyStr) && double.TryParse(qtyStr, out double q))
+            Product.Quantity = Math.Max(1.0, q);
+
+        // zapisz i odœwie¿
+        ShoppingListStorage.Save(App.CurrentCategories);
+        UpdateLabel();
     }
 }

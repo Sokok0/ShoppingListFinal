@@ -5,7 +5,7 @@
     x:Class="ShoppingList.Views.ProductItemView">
 
     <Frame Padding="10" Margin="0,5" BackgroundColor="White" CornerRadius="8">
-        <HorizontalStackLayout>
+        <HorizontalStackLayout Spacing="8" VerticalOptions="Center">
 
             <!-- Checkbox oznaczający, że produkt został kupiony -->
             <CheckBox x:Name="PurchasedCheck"
@@ -15,7 +15,23 @@
             <Label x:Name="ProductLabel"
                VerticalOptions="Center"
                FontSize="16"
-               Margin="10,0" />
+               Margin="10,0"
+               HorizontalOptions="StartAndExpand" />
+
+            <!-- przyciski zmiany ilości -->
+            <Button Text="−"
+                    WidthRequest="36"
+                    HeightRequest="36"
+                    Clicked="DecreaseClicked" />
+
+            <Button Text="+"
+                    WidthRequest="36"
+                    HeightRequest="36"
+                    Clicked="IncreaseClicked" />
+
+            <!-- edycja produktu (nazwa, ilość) -->
+            <Button Text="Edytuj"
+                    Clicked="EditClicked" />
 
             <Button Text="Usuń"
                 BackgroundColor="#e66"

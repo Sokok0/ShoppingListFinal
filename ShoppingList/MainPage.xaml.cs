@@ -52,15 +52,15 @@ public partial class MainPage : ContentPage
             return;
         }
 
-        // parsuj ilość z Entry (default 1)
-        int quantity = 1;
+        // parsuj ilość z Entry (default 1.0) - teraz double
+        double quantity = 1.0;
         if (!string.IsNullOrWhiteSpace(QuantityEntry.Text))
-            int.TryParse(QuantityEntry.Text, out quantity);
+            double.TryParse(QuantityEntry.Text, out quantity);
 
         var product = new ProductModel
         {
             Name = NameEntry.Text.Trim(),
-            Quantity = Math.Max(1, quantity),
+            Quantity = Math.Max(1.0, quantity),
             Unit = UnitPicker.SelectedItem?.ToString() ?? "szt"
         };
 
@@ -93,9 +93,9 @@ public partial class MainPage : ContentPage
 
     private void IncreaseQuantityClicked(object sender, EventArgs e)
     {
-        int q = 1;
+        double q = 1.0;
         if (!string.IsNullOrWhiteSpace(QuantityEntry.Text))
-            int.TryParse(QuantityEntry.Text, out q);
+            double.TryParse(QuantityEntry.Text, out q);
 
         q++;
         QuantityEntry.Text = q.ToString();
@@ -103,11 +103,11 @@ public partial class MainPage : ContentPage
 
     private void DecreaseQuantityClicked(object sender, EventArgs e)
     {
-        int q = 1;
+        double q = 1.0;
         if (!string.IsNullOrWhiteSpace(QuantityEntry.Text))
-            int.TryParse(QuantityEntry.Text, out q);
+            double.TryParse(QuantityEntry.Text, out q);
 
-        q = Math.Max(1, q - 1);
+        q = Math.Max(1.0, q - 1.0);
         QuantityEntry.Text = q.ToString();
     }
 }
