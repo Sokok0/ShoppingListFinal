@@ -10,6 +10,7 @@ public partial class ProductItemView : ContentView
     public ProductModel Product { get; set; }
 
     public event EventHandler Removed;
+    public event EventHandler? PurchasedToggled;
 
     /// <summary>
     /// Konstruktor elementu produktu w liœcie — ustawia binding i subskrybuje zmiany modelu.
@@ -39,7 +40,6 @@ public partial class ProductItemView : ContentView
 
         var unitPart = string.IsNullOrWhiteSpace(Product.Unit) ? "" : $" {Product.Unit}";
 
-        // ³adniejsze formatowanie: jeœli iloœæ jest ca³kowita poka¿ bez czêœci u³amkowej
         string qtyText = (Product.Quantity % 1 == 0) ? ((int)Product.Quantity).ToString() : Product.Quantity.ToString();
         ProductLabel.Text = $"{label} - {qtyText}{unitPart}";
     }
@@ -49,7 +49,7 @@ public partial class ProductItemView : ContentView
     /// </summary>
     private void Product_PropertyChanged(object sender, PropertyChangedEventArgs e)
     {
-        // tylko odœwie¿amy gdy zmieni siê w³aœciwoœæ wp³ywaj¹ca na wyœwietlanie
+
         if (e.PropertyName == nameof(ProductModel.Quantity)
             || e.PropertyName == nameof(ProductModel.Unit)
             || e.PropertyName == nameof(ProductModel.Name)
@@ -91,6 +91,9 @@ public partial class ProductItemView : ContentView
         Product.IsPurchased = e.Value;
         UpdateVisuals();
         ShoppingListStorage.Save(App.CurrentCategories);
+
+
+        PurchasedToggled?.Invoke(this, EventArgs.Empty);
     }
 
     /// <summary>

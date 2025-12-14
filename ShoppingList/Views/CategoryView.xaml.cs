@@ -60,7 +60,11 @@ public partial class CategoryView : ContentView
         if (productsToRender == null)
             return;
 
-        foreach (var product in productsToRender)
+        var ordered = productsToRender
+            .OrderBy(p => p.IsPurchased)
+            .ToList();
+
+        foreach (var product in ordered)
         {
             var view = new ProductItemView(product);
 
@@ -69,6 +73,11 @@ public partial class CategoryView : ContentView
                 Category.Products.Remove(product);
                 ShoppingListStorage.Save(App.CurrentCategories);
                 RenderProducts();
+            };
+
+            view.PurchasedToggled += (s, e) =>
+            {
+                Dispatcher.Dispatch(RenderProducts);
             };
 
             ProductsContainer.Children.Add(view);

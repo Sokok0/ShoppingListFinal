@@ -3,6 +3,14 @@
   "WorkspaceRootPath": "C:\\Users\\kulcz\\Desktop\\Lista_Zakupow\\ShoppingList\\",
   "Documents": [
     {
+      "AbsoluteMoniker": "D:0:0:{504F373B-64B1-4978-9984-3EA3F232FECC}|ShoppingList\\ShoppingList.csproj|c:\\users\\kulcz\\desktop\\lista_zakupow\\shoppinglist\\shoppinglist\\views\\categoryview.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{504F373B-64B1-4978-9984-3EA3F232FECC}|ShoppingList\\ShoppingList.csproj|solutionrelative:shoppinglist\\views\\categoryview.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{504F373B-64B1-4978-9984-3EA3F232FECC}|ShoppingList\\ShoppingList.csproj|c:\\users\\kulcz\\desktop\\lista_zakupow\\shoppinglist\\shoppinglist\\views\\productitemview.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{504F373B-64B1-4978-9984-3EA3F232FECC}|ShoppingList\\ShoppingList.csproj|solutionrelative:shoppinglist\\views\\productitemview.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
       "AbsoluteMoniker": "D:0:0:{504F373B-64B1-4978-9984-3EA3F232FECC}|ShoppingList\\ShoppingList.csproj|c:\\users\\kulcz\\desktop\\lista_zakupow\\shoppinglist\\shoppinglist\\recipepage.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}",
       "RelativeMoniker": "D:0:0:{504F373B-64B1-4978-9984-3EA3F232FECC}|ShoppingList\\ShoppingList.csproj|solutionrelative:shoppinglist\\recipepage.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}"
     },
@@ -33,10 +41,6 @@
     {
       "AbsoluteMoniker": "D:0:0:{504F373B-64B1-4978-9984-3EA3F232FECC}|ShoppingList\\ShoppingList.csproj|c:\\users\\kulcz\\desktop\\lista_zakupow\\shoppinglist\\shoppinglist\\mainpage.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{504F373B-64B1-4978-9984-3EA3F232FECC}|ShoppingList\\ShoppingList.csproj|solutionrelative:shoppinglist\\mainpage.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{504F373B-64B1-4978-9984-3EA3F232FECC}|ShoppingList\\ShoppingList.csproj|c:\\users\\kulcz\\desktop\\lista_zakupow\\shoppinglist\\shoppinglist\\views\\productitemview.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{504F373B-64B1-4978-9984-3EA3F232FECC}|ShoppingList\\ShoppingList.csproj|solutionrelative:shoppinglist\\views\\productitemview.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{504F373B-64B1-4978-9984-3EA3F232FECC}|ShoppingList\\ShoppingList.csproj|c:\\users\\kulcz\\desktop\\lista_zakupow\\shoppinglist\\shoppinglist\\views\\productitemview.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}",
@@ -103,10 +107,6 @@
       "RelativeMoniker": "D:0:0:{504F373B-64B1-4978-9984-3EA3F232FECC}|ShoppingList\\ShoppingList.csproj|solutionrelative:shoppinglist\\views\\exportimportpage.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{504F373B-64B1-4978-9984-3EA3F232FECC}|ShoppingList\\ShoppingList.csproj|c:\\users\\kulcz\\desktop\\lista_zakupow\\shoppinglist\\shoppinglist\\views\\categoryview.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{504F373B-64B1-4978-9984-3EA3F232FECC}|ShoppingList\\ShoppingList.csproj|solutionrelative:shoppinglist\\views\\categoryview.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
       "AbsoluteMoniker": "D:0:0:{504F373B-64B1-4978-9984-3EA3F232FECC}|ShoppingList\\ShoppingList.csproj|c:\\users\\kulcz\\desktop\\lista_zakupow\\shoppinglist\\shoppinglist\\views\\categoryview.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}",
       "RelativeMoniker": "D:0:0:{504F373B-64B1-4978-9984-3EA3F232FECC}|ShoppingList\\ShoppingList.csproj|solutionrelative:shoppinglist\\views\\categoryview.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}"
     },
@@ -145,7 +145,7 @@
       "DocumentGroups": [
         {
           "DockedWidth": 200,
-          "SelectedChildIndex": 15,
+          "SelectedChildIndex": 24,
           "Children": [
             {
               "$type": "Bookmark",
@@ -165,7 +165,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 15,
+              "DocumentIndex": 16,
               "Title": "AddRecipePage.xaml.cs",
               "DocumentMoniker": "C:\\Users\\kulcz\\Desktop\\Lista_Zakupow\\ShoppingList\\csharp ShoppingList\\AddRecipePage.xaml.cs",
               "RelativeDocumentMoniker": "csharp ShoppingList\\AddRecipePage.xaml.cs",
@@ -177,7 +177,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 24,
+              "DocumentIndex": 25,
               "Title": "ExportImportPage.xaml.cs",
               "DocumentMoniker": "C:\\Users\\kulcz\\Desktop\\Lista_Zakupow\\ShoppingList\\ShoppingList\\Views\\ExportImportPage.xaml.cs",
               "RelativeDocumentMoniker": "ShoppingList\\Views\\ExportImportPage.xaml.cs",
@@ -201,7 +201,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 18,
+              "DocumentIndex": 19,
               "Title": "ShoppingListExports.cs",
               "DocumentMoniker": "C:\\Users\\kulcz\\Desktop\\Lista_Zakupow\\ShoppingList\\ShoppingList\\Storage\\ShoppingListExports.cs",
               "RelativeDocumentMoniker": "ShoppingList\\Storage\\ShoppingListExports.cs",
@@ -213,7 +213,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 14,
+              "DocumentIndex": 15,
               "Title": "ShoppingListSort.xaml.cs",
               "DocumentMoniker": "C:\\Users\\kulcz\\Desktop\\Lista_Zakupow\\ShoppingList\\ShoppingList\\Views\\ShoppingListSort.xaml.cs",
               "RelativeDocumentMoniker": "ShoppingList\\Views\\ShoppingListSort.xaml.cs",
@@ -225,7 +225,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 20,
+              "DocumentIndex": 21,
               "Title": "ShoppingListSort.xaml",
               "DocumentMoniker": "C:\\Users\\kulcz\\Desktop\\Lista_Zakupow\\ShoppingList\\ShoppingList\\Views\\ShoppingListSort.xaml",
               "RelativeDocumentMoniker": "ShoppingList\\Views\\ShoppingListSort.xaml",
@@ -237,7 +237,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 11,
+              "DocumentIndex": 12,
               "Title": "MauiProgram.cs",
               "DocumentMoniker": "C:\\Users\\kulcz\\Desktop\\Lista_Zakupow\\ShoppingList\\ShoppingList\\MauiProgram.cs",
               "RelativeDocumentMoniker": "ShoppingList\\MauiProgram.cs",
@@ -261,7 +261,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 1,
+              "DocumentIndex": 3,
               "Title": "AddRecipePage.xaml.cs",
               "DocumentMoniker": "C:\\Users\\kulcz\\Desktop\\Lista_Zakupow\\ShoppingList\\ShoppingList\\AddRecipePage.xaml.cs",
               "RelativeDocumentMoniker": "ShoppingList\\AddRecipePage.xaml.cs",
@@ -269,12 +269,11 @@
               "RelativeToolTip": "ShoppingList\\AddRecipePage.xaml.cs",
               "ViewState": "AgIAAA0AAAAAAAAAAAAcwDIAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-11-28T17:13:01.325Z",
-              "EditorCaption": ""
+              "WhenOpened": "2025-11-28T17:13:01.325Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 2,
+              "DocumentIndex": 4,
               "Title": "AddRecipePage.xaml",
               "DocumentMoniker": "C:\\Users\\kulcz\\Desktop\\Lista_Zakupow\\ShoppingList\\ShoppingList\\AddRecipePage.xaml",
               "RelativeDocumentMoniker": "ShoppingList\\AddRecipePage.xaml",
@@ -282,12 +281,11 @@
               "RelativeToolTip": "ShoppingList\\AddRecipePage.xaml",
               "ViewState": "AgIAAAEAAAAAAAAAAAAtwBsAAAApAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003549|",
-              "WhenOpened": "2025-11-28T17:12:31.083Z",
-              "EditorCaption": ""
+              "WhenOpened": "2025-11-28T17:12:31.083Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 10,
+              "DocumentIndex": 11,
               "Title": "RecipePage.xaml.cs",
               "DocumentMoniker": "C:\\Users\\kulcz\\Desktop\\Lista_Zakupow\\ShoppingList\\ShoppingList\\RecipePage.xaml.cs",
               "RelativeDocumentMoniker": "ShoppingList\\RecipePage.xaml.cs",
@@ -299,20 +297,20 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 0,
+              "DocumentIndex": 2,
               "Title": "RecipePage.xaml",
               "DocumentMoniker": "C:\\Users\\kulcz\\Desktop\\Lista_Zakupow\\ShoppingList\\ShoppingList\\RecipePage.xaml",
               "RelativeDocumentMoniker": "ShoppingList\\RecipePage.xaml",
               "ToolTip": "C:\\Users\\kulcz\\Desktop\\Lista_Zakupow\\ShoppingList\\ShoppingList\\RecipePage.xaml",
               "RelativeToolTip": "ShoppingList\\RecipePage.xaml",
-              "ViewState": "AgIAABAAAAAAAAAAAAAAwBEAAAA2AAAAAAAAAA==",
+              "ViewState": "AgIAABgAAAAAAAAAAAAAACIAAABFAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003549|",
               "WhenOpened": "2025-11-28T17:11:39.834Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 4,
+              "DocumentIndex": 6,
               "Title": "RecipesStorage.cs",
               "DocumentMoniker": "C:\\Users\\kulcz\\Desktop\\Lista_Zakupow\\ShoppingList\\ShoppingList\\Storage\\RecipesStorage.cs",
               "RelativeDocumentMoniker": "ShoppingList\\Storage\\RecipesStorage.cs",
@@ -320,12 +318,11 @@
               "RelativeToolTip": "ShoppingList\\Storage\\RecipesStorage.cs",
               "ViewState": "AgIAAAoAAAAAAAAAAAAgwBAAAAAoAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-11-28T17:10:05.009Z",
-              "EditorCaption": ""
+              "WhenOpened": "2025-11-28T17:10:05.009Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 3,
+              "DocumentIndex": 5,
               "Title": "RecipeModel.cs",
               "DocumentMoniker": "C:\\Users\\kulcz\\Desktop\\Lista_Zakupow\\ShoppingList\\ShoppingList\\Models\\RecipeModel.cs",
               "RelativeDocumentMoniker": "ShoppingList\\Models\\RecipeModel.cs",
@@ -333,8 +330,7 @@
               "RelativeToolTip": "ShoppingList\\Models\\RecipeModel.cs",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAoAAAABAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-11-28T17:09:43.34Z",
-              "EditorCaption": ""
+              "WhenOpened": "2025-11-28T17:09:43.34Z"
             },
             {
               "$type": "Document",
@@ -350,7 +346,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 21,
+              "DocumentIndex": 22,
               "Title": "CategoriesPage.xaml.cs",
               "DocumentMoniker": "C:\\Users\\kulcz\\Desktop\\Lista_Zakupow\\ShoppingList\\ShoppingList\\CategoriesPage.xaml.cs",
               "RelativeDocumentMoniker": "ShoppingList\\CategoriesPage.xaml.cs",
@@ -362,7 +358,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 19,
+              "DocumentIndex": 20,
               "Title": "CategoriesPage.xaml",
               "DocumentMoniker": "C:\\Users\\kulcz\\Desktop\\Lista_Zakupow\\ShoppingList\\ShoppingList\\CategoriesPage.xaml",
               "RelativeDocumentMoniker": "ShoppingList\\CategoriesPage.xaml",
@@ -374,7 +370,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 16,
+              "DocumentIndex": 17,
               "Title": "App.xaml.cs",
               "DocumentMoniker": "C:\\Users\\kulcz\\Desktop\\Lista_Zakupow\\ShoppingList\\ShoppingList\\App.xaml.cs",
               "RelativeDocumentMoniker": "ShoppingList\\App.xaml.cs",
@@ -386,7 +382,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 23,
+              "DocumentIndex": 24,
               "Title": "AppShell.xaml.cs",
               "DocumentMoniker": "C:\\Users\\kulcz\\Desktop\\Lista_Zakupow\\ShoppingList\\ShoppingList\\AppShell.xaml.cs",
               "RelativeDocumentMoniker": "ShoppingList\\AppShell.xaml.cs",
@@ -410,15 +406,16 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 25,
+              "DocumentIndex": 0,
               "Title": "CategoryView.xaml.cs",
               "DocumentMoniker": "C:\\Users\\kulcz\\Desktop\\Lista_Zakupow\\ShoppingList\\ShoppingList\\Views\\CategoryView.xaml.cs",
               "RelativeDocumentMoniker": "ShoppingList\\Views\\CategoryView.xaml.cs",
               "ToolTip": "C:\\Users\\kulcz\\Desktop\\Lista_Zakupow\\ShoppingList\\ShoppingList\\Views\\CategoryView.xaml.cs",
               "RelativeToolTip": "ShoppingList\\Views\\CategoryView.xaml.cs",
-              "ViewState": "AgIAADoAAAAAAAAAAAAiwBcAAAAsAAAAAAAAAA==",
+              "ViewState": "AgIAAC0AAAAAAAAAAAAMwD8AAAAoAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-11-25T16:56:29.362Z"
+              "WhenOpened": "2025-11-25T16:56:29.362Z",
+              "EditorCaption": ""
             },
             {
               "$type": "Document",
@@ -434,7 +431,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 7,
+              "DocumentIndex": 9,
               "Title": "MainPage.xaml.cs",
               "DocumentMoniker": "C:\\Users\\kulcz\\Desktop\\Lista_Zakupow\\ShoppingList\\ShoppingList\\MainPage.xaml.cs",
               "RelativeDocumentMoniker": "ShoppingList\\MainPage.xaml.cs",
@@ -442,12 +439,11 @@
               "RelativeToolTip": "ShoppingList\\MainPage.xaml.cs",
               "ViewState": "AgIAAGAAAAAAAAAAAAAEwB0AAABAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-11-05T10:48:30.055Z",
-              "EditorCaption": ""
+              "WhenOpened": "2025-11-05T10:48:30.055Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 13,
+              "DocumentIndex": 14,
               "Title": "ShoppingListPage.xaml",
               "DocumentMoniker": "C:\\Users\\kulcz\\Desktop\\Lista_Zakupow\\ShoppingList\\ShoppingList\\ShoppingListPage.xaml",
               "RelativeDocumentMoniker": "ShoppingList\\ShoppingListPage.xaml",
@@ -471,20 +467,20 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 8,
+              "DocumentIndex": 1,
               "Title": "ProductItemView.xaml.cs",
               "DocumentMoniker": "C:\\Users\\kulcz\\Desktop\\Lista_Zakupow\\ShoppingList\\ShoppingList\\Views\\ProductItemView.xaml.cs",
               "RelativeDocumentMoniker": "ShoppingList\\Views\\ProductItemView.xaml.cs",
               "ToolTip": "C:\\Users\\kulcz\\Desktop\\Lista_Zakupow\\ShoppingList\\ShoppingList\\Views\\ProductItemView.xaml.cs",
               "RelativeToolTip": "ShoppingList\\Views\\ProductItemView.xaml.cs",
-              "ViewState": "AgIAAB0AAAAAAAAAAAAmwFkAAAAFAAAAAAAAAA==",
+              "ViewState": "AgIAAFIAAAAAAAAAAAAcwF4AAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2025-11-25T16:57:53.199Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 22,
+              "DocumentIndex": 23,
               "Title": "AppShell.xaml",
               "DocumentMoniker": "C:\\Users\\kulcz\\Desktop\\Lista_Zakupow\\ShoppingList\\ShoppingList\\AppShell.xaml",
               "RelativeDocumentMoniker": "ShoppingList\\AppShell.xaml",
@@ -496,7 +492,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 12,
+              "DocumentIndex": 13,
               "Title": "ShoppingListPage.xaml.cs",
               "DocumentMoniker": "C:\\Users\\kulcz\\Desktop\\Lista_Zakupow\\ShoppingList\\ShoppingList\\ShoppingListPage.xaml.cs",
               "RelativeDocumentMoniker": "ShoppingList\\ShoppingListPage.xaml.cs",
@@ -508,7 +504,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 9,
+              "DocumentIndex": 10,
               "Title": "ProductItemView.xaml",
               "DocumentMoniker": "C:\\Users\\kulcz\\Desktop\\Lista_Zakupow\\ShoppingList\\ShoppingList\\Views\\ProductItemView.xaml",
               "RelativeDocumentMoniker": "ShoppingList\\Views\\ProductItemView.xaml",
@@ -516,12 +512,11 @@
               "RelativeToolTip": "ShoppingList\\Views\\ProductItemView.xaml",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAsAAAAqAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003549|",
-              "WhenOpened": "2025-11-25T16:57:44.285Z",
-              "EditorCaption": ""
+              "WhenOpened": "2025-11-25T16:57:44.285Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 17,
+              "DocumentIndex": 18,
               "Title": "ShoppingListStorage.cs",
               "DocumentMoniker": "C:\\Users\\kulcz\\Desktop\\Lista_Zakupow\\ShoppingList\\ShoppingList\\Storage\\ShoppingListStorage.cs",
               "RelativeDocumentMoniker": "ShoppingList\\Storage\\ShoppingListStorage.cs",
@@ -533,7 +528,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 5,
+              "DocumentIndex": 7,
               "Title": "CategoryModel.cs",
               "DocumentMoniker": "C:\\Users\\kulcz\\Desktop\\Lista_Zakupow\\ShoppingList\\ShoppingList\\Models\\CategoryModel.cs",
               "RelativeDocumentMoniker": "ShoppingList\\Models\\CategoryModel.cs",
@@ -541,12 +536,11 @@
               "RelativeToolTip": "ShoppingList\\Models\\CategoryModel.cs",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAgAAAAxAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-11-25T16:51:37.972Z",
-              "EditorCaption": ""
+              "WhenOpened": "2025-11-25T16:51:37.972Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 6,
+              "DocumentIndex": 8,
               "Title": "ProductModel.cs",
               "DocumentMoniker": "C:\\Users\\kulcz\\Desktop\\Lista_Zakupow\\ShoppingList\\ShoppingList\\Models\\ProductModel.cs",
               "RelativeDocumentMoniker": "ShoppingList\\Models\\ProductModel.cs",
@@ -554,8 +548,7 @@
               "RelativeToolTip": "ShoppingList\\Models\\ProductModel.cs",
               "ViewState": "AgIAAAMAAAAAAAAAAAAAABsAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-11-05T10:41:20.266Z",
-              "EditorCaption": ""
+              "WhenOpened": "2025-11-05T10:41:20.266Z"
             },
             {
               "$type": "Document",
